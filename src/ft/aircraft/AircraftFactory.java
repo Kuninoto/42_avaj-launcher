@@ -46,7 +46,7 @@ public class AircraftFactory {
             case TYPE_HELICOPTER -> new Helicopter(this.craftsCount, name, coordinates);
             case TYPE_JETPLANE -> new JetPlane(this.craftsCount, name, coordinates);
             default -> {
-                this.craftsCount -= 1; // Revert the craftsCount increment
+                this.craftsCount--; // Revert the craftsCount increment
 
                 throw new InvalidAircraftTypeException(
                     String.format("invalid aircraft type, expected one of %s, got %s", String.join(", ", VALID_TYPES), type)
