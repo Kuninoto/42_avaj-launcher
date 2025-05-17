@@ -1,4 +1,4 @@
-package ft.exceptions;
+package ft.coordinates;
 
 public class InvalidCoordinatesException extends RuntimeException {
     public InvalidCoordinatesException(String message) {

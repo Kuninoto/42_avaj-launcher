@@ -1,7 +1,6 @@
 package ft.aircraft;
 
 import ft.coordinates.Coordinates;
-import ft.exceptions.InvalidAircraftTypeException;
 import ft.flyable.Flyable;
 
 public class AircraftFactory {

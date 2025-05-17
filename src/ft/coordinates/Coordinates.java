@@ -1,7 +1,5 @@
 package ft.coordinates;
 
-import ft.exceptions.InvalidCoordinatesException;
-
 /**
  * Coordinates represents a geographical position.
  */

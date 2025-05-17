@@ -9,10 +9,9 @@ import java.util.Scanner;
 
 import ft.aircraft.AircraftFactory;
 import ft.coordinates.Coordinates;
-import ft.exceptions.InvalidScenarioFileException;
+import ft.coordinates.InvalidCoordinatesException;
 import ft.flyable.Flyable;
 import ft.weather.WeatherTower;
-import ft.exceptions.InvalidCoordinatesException;
 
 public class Simulator {
     private static final String OUTFILE_NAME = "simulation.txt";

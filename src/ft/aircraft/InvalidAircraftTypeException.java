@@ -1,4 +1,4 @@
-package ft.exceptions;
+package ft.aircraft;
 
 public class InvalidAircraftTypeException extends IllegalArgumentException {
     public InvalidAircraftTypeException(String message) {
