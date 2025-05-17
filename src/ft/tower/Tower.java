@@ -5,9 +5,17 @@ import java.util.List;
 
 import ft.flyable.Flyable;
 
+/**
+ * The Tower class is responsible for managing the registration and unregistration of aircraft.
+ */
 public class Tower {
     private List<Flyable> observers = new ArrayList<Flyable>();
 
+    /**
+     * Registers an aircraft to the tower.
+     * 
+     * @param flyable The aircraft to register
+     */
     public void register(Flyable flyable) {
         if (this.observers.contains(flyable)) {
             System.out.printf("Tower says: %s already registered to %s tower.\n", flyable.toString(), this.getType());
@@ -18,25 +26,36 @@ public class Tower {
         System.out.printf("Tower says: %s registered to %s tower.\n", flyable.toString(), this.getType());
     };
 
+    /**
+     * Unregisters an aircraft from the tower.
+     * 
+     * @param flyable The aircraft to unregister
+     */
     public void unregister(Flyable flyable) {
         this.observers.remove(flyable);
         System.out.printf("Tower says: %s unregistered from %s tower.\n", flyable.toString(), this.getType());
     };
 
+    /**
+     * Notifies all registered aircraft to update their conditions.
+     */
     protected void conditionChanged() {
-        // Create a copy of the observers list to avoid ConcurrentModificationException
-        List<Flyable> copy = new ArrayList<Flyable>(this.observers);
-        for (Flyable flyable : copy) {
+        for (Flyable flyable : this.observers) {
             flyable.updateConditions();
         }
     };
 
+    /**
+     * Gets the type of the tower.
+     * 
+     * @return The type of the tower
+     */
     public String getType() {
         if (this.getClass() == Tower.class) {
-            throw new UnsupportedOperationException("getType() must be implemented by a subclass");
+            throw new UnsupportedOperationException("getType() must be called from subclasses only");
         }
 
-        // If subclass ends up not implementing it, have "Unknown" as a fallback
+        // If subclasses end up not implementing it, have "Unknown" as a fallback
         return "Unknown";
     }
 }

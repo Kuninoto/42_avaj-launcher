@@ -2,9 +2,12 @@ package ft.weather;
 
 import ft.coordinates.Coordinates;
 
+/**
+ * WeatherProvider is a singleton that provides the current weather for a given set of coordinates.
+ */
 public class WeatherProvider {
     private static WeatherProvider instance;
-    private static final String[] weather = {"RAIN", "FOG", "SUN", "SNOW"};
+    private static final String[] weather = {"FOG", "RAIN", "SNOW", "SUN"};
 
     private WeatherProvider() {
     }
@@ -17,11 +20,11 @@ public class WeatherProvider {
     }
 
     /**
-     * Gets the current weather at the specified coordinates.
+     * Gets (generates) the current weather at the specified coordinates.
      * 
-     * @param coordinates The 3D coordinates to check weather for.
+     * @param coordinates The 3D coordinates to check weather for
      *
-     * @return The weather.
+     * @return The weather
      */
     public String getCurrentWeather(Coordinates coordinates) {
         int sum = coordinates.getLongitude() + coordinates.getLatitude() + coordinates.getHeight();
