@@ -21,9 +21,8 @@ public class Simulator {
         long lineCount = 0;
         Scanner reader = null;
 
-        try {
+        try (PrintStream outfile = new PrintStream(new FileOutputStream(OUTFILE_NAME))) {
             // Redirect output to simulation.txt
-            PrintStream outfile = new PrintStream(new FileOutputStream(OUTFILE_NAME));
             System.setOut(outfile);
 
             if (args.length != 1) {
