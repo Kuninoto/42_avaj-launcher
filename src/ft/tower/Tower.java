@@ -51,11 +51,6 @@ public class Tower {
      * @return The type of the tower
      */
     public String getType() {
-        if (this.getClass() == Tower.class) {
-            throw new UnsupportedOperationException("getType() must be called from subclasses only");
-        }
-
-        // If subclasses end up not implementing it, have "Unknown" as a fallback
-        return "Unknown";
+        return "tower";
     }
 }
