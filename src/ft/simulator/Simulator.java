@@ -29,7 +29,7 @@ public class Simulator {
                 throw new IllegalArgumentException("invalid number of arguments");
             }
     
-            if (args[0].length() == 0) {
+            if (args[0].isBlank()) {
                 throw new IllegalArgumentException("scenario file path is empty");
             }
     
@@ -48,13 +48,13 @@ public class Simulator {
                 String line = reader.nextLine().trim();
                 lineCount++;
 
-                if (!line.isEmpty() && line.charAt(0) != '#') {
+                if (!line.isBlank() && line.charAt(0) != '#') {
                     firstLine = line;
                     break;
                 }
             }
 
-            if (firstLine.isEmpty()) {
+            if (firstLine.isBlank()) {
                 throw new InvalidScenarioFileException("no simulation count found");
             }
 
@@ -67,8 +67,8 @@ public class Simulator {
                 String line = reader.nextLine().trim();
                 lineCount++;
 
-                if (line.isEmpty() || line.charAt(0) == '#') {
-                    // Skip empty lines and comments
+                if (line.isBlank() || line.charAt(0) == '#') {
+                    // Skip empty lines, lines that contain whitespaces only and comments
                     continue;
                 }
 
@@ -83,12 +83,16 @@ public class Simulator {
                 }
 
                 String name = parts[1];
+                if (name.isBlank()) {
+                    throw new InvalidScenarioFileException("invalid aircraft name at line " + lineCount + ", expected non-empty name");
+                }
+
                 int longitude = Integer.parseInt(parts[2]);
                 int latitude = Integer.parseInt(parts[3]);
                 int height = Integer.parseInt(parts[4]);
 
-                Coordinates cords = new Coordinates(longitude, latitude, height);
-                Flyable aircraft = AircraftFactory.getInstance().newAircraft(type, name, cords);
+                Coordinates coords = new Coordinates(longitude, latitude, height);
+                Flyable aircraft = AircraftFactory.getInstance().newAircraft(type, name, coords);
 
                 tower.register(aircraft);
                 aircraft.registerTower(tower);
