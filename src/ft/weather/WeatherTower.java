@@ -25,6 +25,9 @@ public class WeatherTower extends Tower {
         this.conditionChanged();
     };
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getType() {
         return "weather";
