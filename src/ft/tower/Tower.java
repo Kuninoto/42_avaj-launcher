@@ -18,7 +18,7 @@ public class Tower {
      */
     public void register(Flyable flyable) {
         if (this.observers.contains(flyable)) {
-            System.out.printf("Tower says: %s already registered to %s tower.\n", flyable.toString(), this.getType());
+            System.out.printf("Tower says: %s is already registered to %s tower.\n", flyable.toString(), this.getType());
             return;
         }
 
