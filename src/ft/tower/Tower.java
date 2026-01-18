@@ -40,7 +40,10 @@ public class Tower {
      * Notifies all registered aircraft to update their conditions.
      */
     protected void conditionChanged() {
-        for (Flyable flyable : this.observers) {
+        // Iterate over a *copy* of observers so that if any of them
+        // end up unregistering from the tower and modifiying the array,
+        // we don't get a ConcurrentModificationException.
+        for (Flyable flyable : new ArrayList<Flyable>(this.observers)) {
             flyable.updateConditions();
         }
     };
